@@ -1,8 +1,17 @@
 const button = document.querySelector(".button-add-task");
 const input = document.querySelector(".input-task");
 const listaCompleta = document.querySelector(".list-tasks");
+const contador = document.querySelector(".contador");
 
 let minhaListaItens = []; //a lista inicia vazia, até o usuário inserir to do no input.value
+
+function limiteInput() {
+  input.addEventListener("input", () => {
+    const totalDigitado = input.value.length;
+    contador.textContent = `${totalDigitado}/100`;
+  });
+}
+limiteInput();
 
 function adicionarNovaTarefa() {
   if (input.value.trim() == "") {
@@ -13,6 +22,7 @@ function adicionarNovaTarefa() {
       concluida: false,
     });
     input.value = ""; //deixa o input vazio após adicionar um to do
+    contador.textContent = `0/100`; //deixa o "contador" zerado após clicar no botão adicionar.
     mostrarTarefas();
   }
 }

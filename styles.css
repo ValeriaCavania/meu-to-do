@@ -22,10 +22,21 @@ body {
 
 .container {
   background-color: #d1d1d1;
-  width: 500px;
+  width: 600px;
   border-radius: 10px;
   padding: 20px;
   margin: 100px auto 0;
+}
+
+.container-input {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container-input span {
+  font-size: 10;
+  color: #003329;
 }
 
 .input-task {
